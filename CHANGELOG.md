@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.0.0 (2026-12-08)
+## 1.0.1
+- Expanded `README.md` with full API reference table, Next.js App Router example, configuration options, and error-handling guide.
+- Added comprehensive npm `keywords`, `repository`, `bugs`, and `publishConfig.access = "public"` metadata.
 
-- Initial release of `@share2sells/storefront-sdk` targeting Share2Sells Storefront API `v1` (`https://getapi.share2sells.com`).
-- Added `v1` subpath export (`@share2sells/storefront-sdk/v1`) alongside root export.
-- Added typed modules: `store`, `products`, `categories`, `brands`, `tags`, `prices`, `cart`, `orders`, `wishlist`, `addresses`, and `cms`.
-- Added `Share2SellsApiError` and request timeout handling via `AbortController`.
+## 1.0.0
+- Initial release of `@share2sells/storefront-sdk`.
+- Added `createShare2SellsClient` and versioned `@share2sells/storefront-sdk/v1` entrypoint.
+- Covered Store, Products, Categories, Brands, Tags, Prices, Cart, Orders, Wishlist, Addresses, and CMS Delivery endpoints.
