@@ -12,6 +12,7 @@ import type {
   CustomerAddress,
   CreateOrderRequest,
   Order,
+  PaginatedResponse,
   Product,
   ProductListParams,
   ProductSearchParams,
@@ -45,7 +46,7 @@ export class Share2SellsClient {
   /** Product catalog, search, and facets */
   public readonly products = {
     list: (params?: ProductListParams) =>
-      this.http.request<ApiEnvelope<Product[]>>("GET", "/v1/products", {
+      this.http.request<ApiEnvelope<PaginatedResponse<Product> | Product[]>>("GET", "/v1/products", {
         query: params ? { ...params } : undefined,
       }),
 
@@ -70,7 +71,7 @@ export class Share2SellsClient {
       ),
 
     search: (params?: ProductSearchParams) =>
-      this.http.request<ApiEnvelope<Product[]>>(
+      this.http.request<ApiEnvelope<PaginatedResponse<Product> | Product[]>>(
         "GET",
         "/v1/products/search",
         { query: params ? { ...params } : undefined }

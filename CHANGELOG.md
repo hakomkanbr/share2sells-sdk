@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3
+- Updated `StoreProfile`, `Product`, `Category`, and `PaginatedResponse<T>` types to match live API responses (`settings` nested object, `primaryMediaUrl`, `hasOptions`, `variantCount`, `currencyCode`, and `{ count, data }` pagination).
+
 ## 1.0.2
 - Updated all client endpoints to the unified clean `/v1/*` Developer Gateway REST paths (`/v1/store`, `/v1/products`, `/v1/categories`, `/v1/orders`, `/v1/pages`, `/v1/menus`, `/v1/stores/{storeId}/banners`).
 

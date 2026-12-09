@@ -27,6 +27,24 @@ export interface PaginationMeta {
   hasNextPage?: boolean;
 }
 
+export interface PaginatedResponse<T> {
+  count: number;
+  data: T[];
+}
+
+export interface StoreProfileSettings {
+  id?: string;
+  storeId?: string;
+  whatsAppOrdersEnabled?: boolean;
+  whatsAppOrderNumber?: string;
+  phone?: string;
+  address?: string;
+  postalCode?: string;
+  currencyCode?: string;
+  latitude?: number;
+  longitude?: number;
+}
+
 export interface StoreProfile {
   id: string;
   name: string;
@@ -41,6 +59,7 @@ export interface StoreProfile {
   city?: string;
   country?: string;
   currencyCode?: string;
+  settings?: StoreProfileSettings;
 }
 
 export interface ProductOptionValue {
@@ -72,12 +91,18 @@ export interface Product {
   code?: string;
   slug: string;
   name: string;
+  sku?: string;
   shortDescription?: string;
   description?: string;
   price: number;
   compareAtPrice?: number | null;
   currency?: string;
+  currencyCode?: string;
+  primaryMediaUrl?: string;
   images?: string[];
+  hasOptions?: boolean;
+  variantCount?: number;
+  activeVariantCount?: number;
   inStock?: boolean;
   availableQuantity?: number;
   categoryId?: string;
@@ -123,6 +148,9 @@ export interface Category {
   description?: string;
   image?: string;
   parentId?: string | null;
+  displayOrder?: number;
+  productCount?: number;
+  childCount?: number;
   children?: Category[];
 }
 

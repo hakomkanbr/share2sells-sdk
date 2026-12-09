@@ -1,6 +1,6 @@
 {
   "name": "@share2sells/storefront-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Official TypeScript & JavaScript SDK for the Share2Sells Storefront & CMS Delivery API. Build headless stores, restaurant menus, and e-commerce apps with zero dependencies.",
   "keywords": [
     "share2sells",
