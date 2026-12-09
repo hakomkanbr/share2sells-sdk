@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- Updated all client endpoints to the unified clean `/v1/*` Developer Gateway REST paths (`/v1/store`, `/v1/products`, `/v1/categories`, `/v1/orders`, `/v1/pages`, `/v1/menus`, `/v1/stores/{storeId}/banners`).
+
 ## 1.0.1
 - Expanded `README.md` with full API reference table, Next.js App Router example, configuration options, and error-handling guide.
 - Added comprehensive npm `keywords`, `repository`, `bugs`, and `publishConfig.access = "public"` metadata.

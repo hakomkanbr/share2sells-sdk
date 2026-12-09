@@ -83,7 +83,7 @@ test("3. Sends X-Api-Key header and normalizes baseUrl trailing slashes", async 
   assert.equal(calls.length, 1);
   assert.equal(
     calls[0].url,
-    "https://getapi.share2sells.com/Customer/v1/Stores/current"
+    "https://getapi.share2sells.com/v1/store"
   );
   assert.equal(calls[0].method, "GET");
   assert.equal(calls[0].headers["x-api-key"], "s2s_live_abc123");
@@ -102,31 +102,31 @@ test("4. Products module serializes query params, skips empty values, and encode
   });
   assert.equal(
     calls[0].url,
-    "https://getapi.share2sells.com/Customer/v1/Products?page=2&pageSize=12"
+    "https://getapi.share2sells.com/v1/products?page=2&pageSize=12"
   );
 
   await client.products.getBySlug("حذاء رياضي");
   assert.equal(
     calls[1].url,
-    "https://getapi.share2sells.com/Customer/v1/Products/%D8%AD%D8%B0%D8%A7%D8%A1%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A"
+    "https://getapi.share2sells.com/v1/products/%D8%AD%D8%B0%D8%A7%D8%A1%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A"
   );
 
   await client.products.search({ minPrice: 10, maxPrice: 100, inStock: true });
   assert.equal(
     calls[2].url,
-    "https://getapi.share2sells.com/Customer/v1/Products/search?minPrice=10&maxPrice=100&inStock=true"
+    "https://getapi.share2sells.com/v1/products/search?minPrice=10&maxPrice=100&inStock=true"
   );
 
   await client.products.getRelated("prod-1");
   assert.equal(
     calls[3].url,
-    "https://getapi.share2sells.com/Customer/v1/Products/prod-1/related"
+    "https://getapi.share2sells.com/v1/products/prod-1/related"
   );
 
   await client.products.getFacets({ categorySlug: "shoes" });
   assert.equal(
     calls[4].url,
-    "https://getapi.share2sells.com/Customer/v1/Products/facets?categorySlug=shoes"
+    "https://getapi.share2sells.com/v1/products/facets?categorySlug=shoes"
   );
 });
 
@@ -141,13 +141,13 @@ test("5. Categories, Brands, Tags, and Prices modules hit exact Storefront endpo
   await client.prices.getEffective("p-1", "v-1");
   await client.prices.calculate({ productId: "p-1", quantity: 3 });
 
-  assert.equal(calls[0].url, "https://getapi.share2sells.com/Customer/v1/Categories/tree");
-  assert.equal(calls[1].url, "https://getapi.share2sells.com/Customer/v1/Categories/slug/electronics");
-  assert.equal(calls[2].url, "https://getapi.share2sells.com/Customer/v1/Brands");
-  assert.equal(calls[3].url, "https://getapi.share2sells.com/Customer/v1/Tags");
-  assert.equal(calls[4].url, "https://getapi.share2sells.com/Customer/v1/Prices/p-1?variantId=v-1");
+  assert.equal(calls[0].url, "https://getapi.share2sells.com/v1/categories");
+  assert.equal(calls[1].url, "https://getapi.share2sells.com/v1/categories/electronics");
+  assert.equal(calls[2].url, "https://getapi.share2sells.com/v1/brands");
+  assert.equal(calls[3].url, "https://getapi.share2sells.com/v1/tags");
+  assert.equal(calls[4].url, "https://getapi.share2sells.com/v1/prices/p-1?variantId=v-1");
   assert.equal(calls[5].method, "POST");
-  assert.equal(calls[5].url, "https://getapi.share2sells.com/Customer/v1/Prices/calculate");
+  assert.equal(calls[5].url, "https://getapi.share2sells.com/v1/prices/calculate");
   assert.equal(calls[5].headers["content-type"], "application/json");
   assert.deepEqual(JSON.parse(calls[5].body!), { productId: "p-1", quantity: 3 });
 });
@@ -177,24 +177,24 @@ test("6. Cart, Orders, Wishlist, Addresses, and CMS modules work end-to-end", as
   await client.cms.getMenus();
   await client.cms.getStoreBanners("01a03e44-0186-7d66-8b98-5b4a376ed3bb");
 
-  assert.equal(calls[0].url, "https://getapi.share2sells.com/Customer/v1/Cart");
-  assert.equal(calls[1].url, "https://getapi.share2sells.com/Customer/v1/Cart/Count");
+  assert.equal(calls[0].url, "https://getapi.share2sells.com/v1/cart");
+  assert.equal(calls[1].url, "https://getapi.share2sells.com/v1/cart/count");
   assert.equal(calls[2].method, "POST");
   assert.equal(calls[3].method, "PUT");
   assert.equal(calls[4].method, "DELETE");
-  assert.equal(calls[4].url, "https://getapi.share2sells.com/Customer/v1/Cart/item-1");
+  assert.equal(calls[4].url, "https://getapi.share2sells.com/v1/cart/item-1");
 
-  assert.equal(calls[6].url, "https://getapi.share2sells.com/Customer/v1/Orders/ORD-1001");
+  assert.equal(calls[6].url, "https://getapi.share2sells.com/v1/orders/ORD-1001");
   assert.equal(calls[7].method, "POST");
-  assert.equal(calls[8].url, "https://getapi.share2sells.com/Customer/v1/Orders/cancel");
+  assert.equal(calls[8].url, "https://getapi.share2sells.com/v1/orders/cancel");
 
-  assert.equal(calls[9].url, "https://getapi.share2sells.com/Customer/v1/Wishlist");
-  assert.equal(calls[10].url, "https://getapi.share2sells.com/Customer/v1/Addresses");
-  assert.equal(calls[11].url, "https://getapi.share2sells.com/api/v1/delivery/pages");
-  assert.equal(calls[12].url, "https://getapi.share2sells.com/api/v1/delivery/menus");
+  assert.equal(calls[9].url, "https://getapi.share2sells.com/v1/wishlist");
+  assert.equal(calls[10].url, "https://getapi.share2sells.com/v1/addresses");
+  assert.equal(calls[11].url, "https://getapi.share2sells.com/v1/pages");
+  assert.equal(calls[12].url, "https://getapi.share2sells.com/v1/menus");
   assert.equal(
     calls[13].url,
-    "https://getapi.share2sells.com/api/v1/delivery/stores/01a03e44-0186-7d66-8b98-5b4a376ed3bb/banners"
+    "https://getapi.share2sells.com/v1/stores/01a03e44-0186-7d66-8b98-5b4a376ed3bb/banners"
   );
 });
 
