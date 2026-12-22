@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.4
+- `orders.trackByCode(code, phone?)`: optional phone, sent only in the `X-Order-Phone` header (never in the URL). Guest orders now need the phone to be tracked.
+
 ## 1.0.3
 - Updated `StoreProfile`, `Product`, `Category`, and `PaginatedResponse<T>` types to match live API responses (`settings` nested object, `primaryMediaUrl`, `hasOptions`, `variantCount`, `currencyCode`, and `{ count, data }` pagination).
 
