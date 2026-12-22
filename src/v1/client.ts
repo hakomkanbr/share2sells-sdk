@@ -184,11 +184,18 @@ export class Share2SellsClient {
         `/v1/orders/${encodeURIComponent(id)}`
       ),
 
-    trackByCode: (code: string) =>
-      this.http.request<ApiEnvelope<Order>>(
+    /**
+     * Track an order by its code. When `phone` is given, it is sent only in
+     * the `X-Order-Phone` header (never in the URL or query string).
+     */
+    trackByCode: (code: string, phone?: string) => {
+      const trimmedPhone = phone?.trim();
+      return this.http.request<ApiEnvelope<Order>>(
         "GET",
-        `/v1/orders/${encodeURIComponent(code)}`
-      ),
+        `/v1/orders/${encodeURIComponent(code)}`,
+        trimmedPhone ? { headers: { "X-Order-Phone": trimmedPhone } } : undefined
+      );
+    },
 
     create: (payload: CreateOrderRequest) =>
       this.http.request<ApiEnvelope<Order>>("POST", "/v1/orders", {

@@ -8,6 +8,7 @@ import {
   createShare2SellsClient,
   v1,
 } from "../src/index";
+import { HttpClient } from "../src/v1/http";
 
 interface CapturedCall {
   url: string;
@@ -251,4 +252,42 @@ test("8. Handles timeouts cleanly via AbortController", async () => {
       return true;
     }
   );
+});
+
+test("9. orders.trackByCode sends phone only in X-Order-Phone header", async () => {
+  const { fetch, calls } = createMockFetch();
+  const client = createShare2SellsClient({ apiKey: "s2s_track_key", fetch });
+
+  await client.orders.trackByCode("ORD-77", "  +966500111222  ");
+  await client.orders.trackByCode("ORD-77");
+  await client.orders.trackByCode("ORD-77", "   ");
+
+  const expectedUrl = "https://getapi.share2sells.com/v1/orders/ORD-77";
+  for (const call of calls) {
+    assert.equal(call.url, expectedUrl);
+    assert.ok(!call.url.includes("500111222"));
+    assert.equal(call.headers["x-api-key"], "s2s_track_key");
+  }
+
+  assert.equal(calls[0].headers["x-order-phone"], "+966500111222");
+  assert.equal(calls[1].headers["x-order-phone"], undefined);
+  assert.equal(calls[2].headers["x-order-phone"], undefined);
+});
+
+test("10. Caller headers cannot override SDK-owned headers", async () => {
+  const { fetch, calls } = createMockFetch();
+  const http = new HttpClient({ apiKey: "s2s_real_key", fetch });
+
+  await http.request("GET", "/v1/store", {
+    headers: {
+      "X-Api-Key": "attacker",
+      "x-api-key": "attacker-lower",
+      Accept: "text/html",
+      "X-Custom": "ok",
+    },
+  });
+
+  assert.equal(calls[0].headers["x-api-key"], "s2s_real_key");
+  assert.equal(calls[0].headers["accept"], "application/json");
+  assert.equal(calls[0].headers["x-custom"], "ok");
 });

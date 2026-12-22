@@ -4,6 +4,9 @@ import type { FetchLike } from "./types";
 export const DEFAULT_BASE_URL = "https://getapi.share2sells.com";
 export const DEFAULT_TIMEOUT_MS = 15_000;
 
+/** Headers owned by the SDK; caller-supplied headers can never override them. */
+const RESERVED_HEADERS = new Set(["x-api-key", "accept", "content-type"]);
+
 export class HttpClient {
   private readonly baseUrl: string;
   private readonly apiKey: string;
@@ -60,13 +63,24 @@ export class HttpClient {
     options?: {
       query?: Record<string, string | number | boolean | undefined | null>;
       body?: unknown;
+      headers?: Record<string, string>;
     }
   ): Promise<T> {
     const url = this.buildUrl(path, options?.query);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
+    const callerHeaders: Record<string, string> = {};
+    if (options?.headers) {
+      for (const [key, value] of Object.entries(options.headers)) {
+        if (!RESERVED_HEADERS.has(key.toLowerCase())) {
+          callerHeaders[key] = value;
+        }
+      }
+    }
+
     const headers: Record<string, string> = {
+      ...callerHeaders,
       "X-Api-Key": this.apiKey,
       Accept: "application/json",
     };
